@@ -32,7 +32,7 @@ image-only 仍要完整 `原始材料.md` + process 五件套 + MEDIA 原图；�
 | 网页 | `opencli-web`：`opencli web read --url ...` |
 | Vault | `obsidian-hermes` + vault `AGENTS.md` |
 
-已存在的 `gracker-article-reading-output` 是较旧的产出包约定；**本 skill 为默认文章阅读入口**。
+`gracker-article-reading-output` 已并入本 skill。加载到旧名时仍执行本流程，不要维护第二套文章产出包。
 
 ## Vault 路径
 
