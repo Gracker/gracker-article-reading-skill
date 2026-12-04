@@ -27,7 +27,7 @@ image-only 仍要完整 `原始材料.md` + process 五件套 + MEDIA 原图；�
 |------|--------|
 | 图 | `gracker/gracker-diagrams`（Gracker 信息图 style C；默认 GPT Image 2） |
 | 社交共鸣/去 AI | `gracker/gracker-resonance-writing` |
-| 长文/禁用词/质检参考 | `gracker/gracker-writing` |
+| 长文/禁用词/质检参考 | `gracker/gracker-writing`（转述别人发言时加读 `references/reporting.md`） |
 | X/Twitter | `opencli-web` 优先：`opencli twitter article "<url>"`；备选 `x-tweet-fetcher` |
 | 网页 | `opencli-web`：`opencli web read --url ...` |
 | Vault | `obsidian-hermes` + vault `AGENTS.md` |
@@ -98,6 +98,8 @@ image-only 仍要完整 `原始材料.md` + process 五件套 + MEDIA 原图；�
 
 默认不是「模块少就压成 1 张」。长文先按章节分页，把该章讲细。
 
+转述作者、被访者或第三方发言时，锁定 `copy.md` 前执行 `references/social-and-copy.md`。
+
 #### Full-text cards
 
 用户要求「所有 N 条都要出现、字数完整不要裁切」时，覆盖默认“筛选压缩”习惯。清单见 `references/full-text-section-cards.md`。
@@ -116,6 +118,8 @@ image-only 仍要完整 `原始材料.md` + process 五件套 + MEDIA 原图；�
 ### 5. 社交总结（full 模式，约 800 字）
 
 可直接发布；开头三句内给判断；标明阅读边界；共鸣 + 去 AI 质检。image-only 不强制。
+
+转述别人发言时，先执行 `references/social-and-copy.md`，并加载 `gracker/gracker-writing` 的报道与问答。从原文的一问一答或带说话人的判断写起，不要把分析提纲写进发布稿。
 
 Gracker Writing gate 必须执行：
 
@@ -140,20 +144,22 @@ Gracker Writing gate 必须执行：
 4. 粘贴半截就停工，不先 opencli 自补全文。
 5. 跳过 copy.md 直接塞 analysis 进 prompt。
 6. 社交稿目录复述或焦虑营销。
-7. 用 `write_file` 写 iCloud vault。
-8. 成图用本地 HTML 冒充 GPT Image 2。
-9. 多图只抽检第 1 张，密页漏检。
-10. image-only 仍刷完整社交总结。
+7. 把分析提纲写进发布稿，或把提问者的指控写成回答。
+8. 用 `write_file` 写 iCloud vault。
+9. 成图用本地 HTML 冒充 GPT Image 2。
+10. 多图只抽检第 1 张，密页漏检。
+11. image-only 仍刷完整社交总结。
 
 ## 相关文件
 
 - `references/full-text-section-cards.md`
+- `references/social-and-copy.md`
 
 ## 验证清单
 
 - [ ] 原文完整；N 条时编号连续 1..N
 - [ ] 英文源中译（full）；中文源可跳过
-- [ ] full：学习笔记 + ~800 字社交总结质检
+- [ ] full：学习笔记 + ~800 字社交总结质检；转述别人发言时已过 social-and-copy
 - [ ] analysis 写明张数理由与模式
 - [ ] process 齐全；N 图 N prompt
 - [ ] PNG 非空；密页 vision 抽检通过
