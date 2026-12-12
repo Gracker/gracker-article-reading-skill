@@ -1,6 +1,6 @@
 ---
 name: gracker-article-reading
-description: "Gracker 文章阅读工作流：抓取中英文文章/X Article，英文先全文中译，生成 Obsidian 学习笔记、Gracker 信息图（GPT Image 2，按内容决定张数）、约 800 字可发布社交文案（共鸣+去 AI 质检）。也覆盖「只出图」与「N 条语录/一小标题一图/全文不裁切」。触发词：文章阅读、总结这篇文章、读这篇文章、X 文章总结、英文文章翻译总结、Gracker 文章阅读、文章出图、语录信息图。"
+description: "Gracker 文章阅读工作流：抓取中英文文章/X Article，英文先全文中译，生成 Obsidian 学习笔记和 Gracker 信息图。社交文案口吻按 gracker-writing，不设字数目标。也覆盖「只出图」与「N 条语录/一小标题一图/全文不裁切」。触发词：文章阅读、总结这篇文章、读这篇文章、X 文章总结、英文文章翻译总结、Gracker 文章阅读、文章出图、语录信息图。"
 ---
 
 # Gracker 文章阅读
@@ -13,7 +13,7 @@ description: "Gracker 文章阅读工作流：抓取中英文文章/X Article，
 
 用户发给的每一篇文章，默认都要在 vault `文章阅读/<date>-<slug>/` 留存，并配上中英对照：原文全文、英文源的全文中译、原图放回对应位置。这是配套，不是用摘要代替译文。
 
-聊天总结不卡字数，说人话，不压成僵硬提纲。800/1000 字只用于小红书成稿。
+聊天总结口吻按 `gracker/gracker-writing` 的社交稿复核，不在这里再写句式，也不设字数目标。
 
 以后做合集或 review，先读这份本地包。原文、译文、总结和原图都在，就不要重新抓取。只有文件缺失、完整度不是 full、或用户明确要求刷新时才再抓。
 
@@ -103,7 +103,6 @@ image-only 仍要完整 `原始材料.md` + process 五件套 + MEDIA 原图；�
 | 用户说「只要一张图 / 单页」 | 1 |
 | 用户说「一个小标题一个图片」 | **= 小标题数** |
 | N 条编号语录 +「完整不要裁切」 | **按小标题/自然分组拆图**；禁止压成 1–2 张摘要海报 |
-| 强对比 / 用户明确要小红书双图 | 2（XHS） |
 | 用户指定张数 | 听用户 |
 
 默认不是「模块少就压成 1 张」。长文先按章节分页，把该章讲细。
@@ -125,9 +124,9 @@ image-only 仍要完整 `原始材料.md` + process 五件套 + MEDIA 原图；�
 
 渲染后：PNG → `gracker信息图-0N.png`；`stat` 非空；Telegram `MEDIA:` 原图按 01..N 连续发送。
 
-### 5. 社交总结（full 模式，约 800 字）
+### 5. 社交总结（full 模式）
 
-可直接发布；开头三句内给判断；标明阅读边界；共鸣 + 去 AI 质检。image-only 不强制。
+可直接发布。口吻按 `gracker/gracker-writing` 的社交稿复核，不在这里再写句式或字数目标。image-only 不强制。
 
 转述别人发言时，先执行 `references/social-and-copy.md`，并加载 `gracker/gracker-writing` 的报道与问答。从原文的一问一答或带说话人的判断写起，不要把分析提纲写进发布稿。
 
@@ -169,7 +168,7 @@ Gracker Writing gate 必须执行：
 
 - [ ] 原文完整；N 条时编号连续 1..N
 - [ ] 英文源中译（full）；中文源可跳过
-- [ ] full：学习笔记 + ~800 字社交总结质检；转述别人发言时已过 social-and-copy
+- [ ] full：学习笔记 + 社交总结；转述别人发言时已过 social-and-copy，口吻按 gracker-writing
 - [ ] analysis 写明张数理由与模式
 - [ ] process 齐全；N 图 N prompt
 - [ ] PNG 非空；密页 vision 抽检通过
